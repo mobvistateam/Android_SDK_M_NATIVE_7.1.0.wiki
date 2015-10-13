@@ -30,7 +30,7 @@ And in application tag, add the following service:'
     <!-- MobvistaSDK *end* -->
 ```
 * 4.配置sdk activity，如下：
-```
+```xml
         <activity
             android:name="com.mobvista.msdk.shell.MVActivity"
             android:configChanges="keyboard|orientation"
@@ -144,7 +144,7 @@ nativeHandle.registerView(btn2click,campaign);
 
 ## Appwall墙接入方法
 ### 预加载,开发者可以在前一个页面调用预加载，这样在需要用广告的页面可以快速获取广告
-```
+```java
     MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
     Map<String,Object> preloadMap = new HashMap<String,Object>();
     preloadMap.put(MobVistaConstans.PROPERTIES_LAYOUT_TYPE, MobVistaConstans.LAYOUT_APPWALL);
@@ -155,14 +155,14 @@ nativeHandle.registerView(btn2click,campaign);
 1.确保sdk已经初始化   
 2.初始化入口图片
   2.1完全通过线上下载入口图片方式，开发者需要传入一个viewGroup用来显示入口
-```
+```java
        Map<String,Object> properties = MvWallHandler.getWallProperties("24");
        mvHandler = new MvWallHandler(properties, this, viewGroup);
        mvHandler.load();
 ```
   2.2开发者自己传入入口图片，此方式需要开发者自己传入一个入口的布局，如下:
 布局xml
-```
+```xml
 <RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rlayout"
@@ -203,7 +203,7 @@ nativeHandle.registerView(btn2click,campaign);
 </RelativeLayout>
 ```
 集成代码
-```
+```java
        Map<String,Object> properties = MvWallHandler.getWallProperties("24");
        mvHandler = new MvWallHandler(properties, this, viewGroup);
        //customer entry layout begin
@@ -215,7 +215,7 @@ nativeHandle.registerView(btn2click,campaign);
        mvHandler.load();
 ```
 ###自定义墙内logo和title背景，开发者可传入bitmap来自定义墙内标题logo和背景
-```
+```java
                 Map<String,Object> properties = MvWallHandler.getWallProperties("24");
 		//customer title and logo
 	        Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.ic_launcher);
