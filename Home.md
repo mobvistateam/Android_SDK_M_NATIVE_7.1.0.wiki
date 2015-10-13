@@ -31,11 +31,11 @@ And in application tag, add the following service:'
 ```
 * 4.配置sdk activity，如下：
 ```xml
-        <activity
-            android:name="com.mobvista.msdk.shell.MVActivity"
-            android:configChanges="keyboard|orientation"
-            android:screenOrientation="portrait" >
-        </activity>
+   <activity
+          android:name="com.mobvista.msdk.shell.MVActivity"
+          android:configChanges="keyboard|orientation"
+          android:screenOrientation="portrait" >
+   </activity>
 ```
     
 ## FaceBook聚合功能特殊说明
@@ -43,9 +43,11 @@ And in application tag, add the following service:'
 
 ## SDK的初始化和销毁
 * 1.建议开发者在Application中初始化sdk，即调用
+```java
     MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
     Map<String,String> map = sdk.getMVConfigurationMap(String appId,String appKey)
     sdk.init(map, Application application);
+```
 初始化中没有任何网络等操作在后台执行，只是需要初始化sdk必要类
 * 2.请提前注册appwall入口的activity，保证在HandlerActivity打开之前被注册
     MobVistaSDKFactory.registerAcvitity(HandlerActivity.class);
@@ -53,23 +55,26 @@ And in application tag, add the following service:'
 
 ## Native数据接口接入方法
 ###预加载，开发者可以在前一个页面调用预加载，这样在需要用广告的页面可以快速获取广告
-                MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
-		Map<String,Object> preloadMap = new HashMap<String,Object>();
-		preloadMap.put(MobVistaConstans.PROPERTIES_LAYOUT_TYPE, MobVistaConstans.LAYOUT_NATIVE);//广告样式
-		preloadMap.put(MobVistaConstans.ID_FACE_BOOK_PLACEMENT, "1611993839047594_1614040148842963");//fbid
-		preloadMap.put(MobVistaConstans.PROPERTIES_UNIT_ID, "12");//unit
-		preloadMap.put(MobVistaConstans.PROPERTIES_AD_NUM, 2);//请求条数，不设默认为1
-		sdk.preload(preloadMap);
-
+```java
+    MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
+    Map<String,Object> preloadMap = new HashMap<String,Object>();
+    preloadMap.put(MobVistaConstans.PROPERTIES_LAYOUT_TYPE, MobVistaConstans.LAYOUT_NATIVE);//广告样式
+    preloadMap.put(MobVistaConstans.ID_FACE_BOOK_PLACEMENT, "1611993839047594_1614040148842963");//fbid
+    preloadMap.put(MobVistaConstans.PROPERTIES_UNIT_ID, "12");//unit
+    preloadMap.put(MobVistaConstans.PROPERTIES_AD_NUM, 2);//请求条数，不设默认为1
+    sdk.preload(preloadMap);
+```
 ###加载
 1.确保sdk已经初始化   
 2.初始化
+```java
      MvNativeHandler nativeHandle = new MvNativeHandler(properties, this);
-     //如果需要facebookPlacementId作用于当次请求，可以设置如下参数替换全局facebookPlacementId，如果不设置则用初始化的        facebookPlacementId
+     //如果需要facebookPlacementId作用于当次请求，可以设置如下参数替换全局facebookPlacementId，如果不设置则用初始化的          facebookPlacementId
      Map<String,Object> properties = MvNativeHandler.getNativeProperties("12");
      properties.put(MobVistaConstans.ID_FACE_BOOK_PLACEMENT, "1611993839047594_1614040148842963");
      properties.put(MobVistaConstans.PROPERTIES_AD_NUM, 1);//请求广告条数，不设默认为1
      nativeHandle = new MvNativeHandler(properties, this);
+```
 3.添加回调，通过MvNativeHandler.setAdListener(NativeAdListener)和MvNativeHandler.setTrackingListener(NativeTrackingListener)设置请求回调
 4.通过MvNativeHandler的load方法加载数据   
 5. 通过registerView(View view)注册广告显示的view到sdk，后续会在这个view点击的时候直接跳转广告展示  
@@ -216,14 +221,14 @@ nativeHandle.registerView(btn2click,campaign);
 ```
 ###自定义墙内logo和title背景，开发者可传入bitmap来自定义墙内标题logo和背景
 ```java
-                Map<String,Object> properties = MvWallHandler.getWallProperties("24");
-		//customer title and logo
-	        Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.ic_launcher);
-		properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_LOGO, bitmap);
-		Bitmap titleBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.customer_bg);
-		properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_BACKGROUND, titleBitmap);
-		mvHandler = new MvWallHandler(properties, this, nat);
-                mvHandler.load();
+       Map<String,Object> properties = MvWallHandler.getWallProperties("24");
+       //customer title and logo
+       Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.ic_launcher);
+       properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_LOGO, bitmap);
+       Bitmap titleBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.customer_bg);
+       properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_BACKGROUND, titleBitmap);
+       mvHandler = new MvWallHandler(properties, this, nat);
+       mvHandler.load();
 ```
 **Entity Detail: Campaign**
 ```java
