@@ -159,13 +159,13 @@ nativeHandle.registerView(btn2click,campaign);
 ###加载
 1.确保sdk已经初始化   
 2.初始化入口图片
-  2.1完全通过线上下载入口图片方式，开发者需要传入一个viewGroup用来显示入口
+2.1完全通过线上下载入口图片方式，开发者需要传入一个viewGroup用来显示入口
 ```java
        Map<String,Object> properties = MvWallHandler.getWallProperties("24");
        mvHandler = new MvWallHandler(properties, this, viewGroup);
        mvHandler.load();
 ```
-  2.2开发者自己传入入口图片，此方式需要开发者自己传入一个入口的布局，如下:
+2.2开发者自己传入入口图片，此方式需要开发者自己传入一个入口的布局，如下:
 布局xml
 ```xml
 <RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
