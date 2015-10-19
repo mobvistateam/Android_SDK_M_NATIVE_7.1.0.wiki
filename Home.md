@@ -37,7 +37,7 @@ And in application tag, add the following service:'
           android:screenOrientation="portrait" >
    </activity>
 ```
-    
+* 5.请在assets下建立目录mv,把需要的插件放入assets/mv下，开发者可以只放MVFrameworkPlugin这个插件，其他插件均可以动态下发；如果为了应用程序第一次启动的时候更快的获取广告，则需要放入必要插件必要的为MVFrameworkPlugin,MVCommonPlugin,其他样式插件根据开发者集成的样式选择性放入如MVNativePlugin,MVWallPlugin等
 ## FaceBook聚合功能特殊说明
 **FaceBook 需要 安卓API版本在 9 或者 9以上**
 
