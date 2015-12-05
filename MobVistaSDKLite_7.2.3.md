@@ -1,28 +1,33 @@
 
-# Mobvista SDk M
-# V7.2.3
+### Mobvista SDK Lite
+### V7.2.3
 
 The "M" version of MobvistaSDK.
 
-> SDK功能简介
+##SDK功能简介
 
-1.native接入形式，即通过sdk的接口获取数据并且由开发者自行选择如何显示广告
-2.聚合FaceBook广告功能
-接入前的准备
+*1.native接入形式，即通过sdk的接口获取数据并且由开发者自行选择如何显示广告
+*2.聚合FaceBook广告功能,Google广告
+*3.取消动态加载,适配低端机,超快的加载速度
+##接入前的准备
 
-1.导入以下几个jar到项目libs中
-   ****google-play-services-1.0.1.jar
-   ****mobvista_appwall.jar
-   ****mobvista_common.jar
-   ****mobvista_native.jar
+*1.导入以下几个jar到项目libs中
+   *google-play-services-1.0.1.jar
+   *mobvista_appwall.jar
+   *mobvista_common.jar
+   *mobvista_native.jar
 
 
 2.配置sdk所需相关权限，如下： Under the main manifest tag, add the following permissions:
+```xml
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-3.配置sdk服务service，如下： And in application tag, add the following service:'
+```
+* 3.配置sdk服务service，如下：
+And in application tag, add the following service:'
+```xml
     <!-- MobvistaSDK *begin* -->
     <service android:name="com.mobvista.msdk.shell.MVService" >
             <intent-filter>
@@ -30,25 +35,31 @@ The "M" version of MobvistaSDK.
             </intent-filter>
     </service>
     <!-- MobvistaSDK *end* -->
-4.配置sdk activity，如下：
+```
+* 4.配置sdk activity，如下：
+```xml
    <activity
           android:name="com.mobvista.msdk.shell.MVActivity"
           android:configChanges="keyboard|orientation"
           android:screenOrientation="portrait" >
    </activity>
-5.请把Mobvista的res文件拷贝到项目中(很重要)
+```
+* 5.请把mobvista的res文件拷贝到自己的项目中
+## FaceBook聚合功能特殊说明
+**FaceBook 需要 安卓API版本在 9 或者 9以上**
 
-1.建议开发者在Application中初始化sdk，即调用
+## SDK的初始化和销毁
+* 1.建议开发者在Application中初始化sdk，即调用
+```java
     MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
     Map<String,String> map = sdk.getMVConfigurationMap(String appId,String appKey)
     sdk.init(map, Application application);
+```
 
 
-
-Native数据接口接入方法
-
-预加载，开发者可以在前一个页面调用预加载，这样在需要用广告的页面可以快速获取广告
-
+## Native数据接口接入方法
+###预加载，开发者可以在前一个页面调用预加载，这样在需要用广告的页面可以快速获取广告
+```java
     MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
     Map<String,Object> preloadMap = new HashMap<String,Object>();
     preloadMap.put(MobVistaConstans.PROPERTIES_LAYOUT_TYPE, MobVistaConstans.LAYOUT_NATIVE);//广告样式
@@ -56,24 +67,25 @@ Native数据接口接入方法
     preloadMap.put(MobVistaConstans.PROPERTIES_UNIT_ID, "12");//unit
     preloadMap.put(MobVistaConstans.PROPERTIES_AD_NUM, 2);//请求条数，不设默认为1
     sdk.preload(preloadMap);
-加载
-
-1.确保sdk已经初始化
+```
+###加载
+1.确保sdk已经初始化   
 2.初始化
-
+```java
      MvNativeHandler nativeHandle = new MvNativeHandler(properties, this);
      //如果需要facebookPlacementId作用于当次请求，可以设置如下参数替换全局facebookPlacementId，如果不设置则用初始化的          facebookPlacementId
      Map<String,Object> properties = MvNativeHandler.getNativeProperties("12");
      properties.put(MobVistaConstans.ID_FACE_BOOK_PLACEMENT, "1611993839047594_1614040148842963");
      properties.put(MobVistaConstans.PROPERTIES_AD_NUM, 1);//请求广告条数，不设默认为1
      nativeHandle = new MvNativeHandler(properties, this);
-3.添加回调，通过MvNativeHandler.setAdListener(NativeAdListener)和MvNativeHandler.setTrackingListener(NativeTrackingListener)设置请求回调 
-4. 通过MvNativeHandler的load方法加载数据
-5. 通过registerView(View view)注册广告显示的view到sdk，后续会在这个view点击的时候直接跳转广告展示
+```
+3.添加回调，通过MvNativeHandler.setAdListener(NativeAdListener)和MvNativeHandler.setTrackingListener(NativeTrackingListener)设置请求回调
+4.通过MvNativeHandler的load方法加载数据   
+5. 通过registerView(View view)注册广告显示的view到sdk，后续会在这个view点击的时候直接跳转广告展示  
 6. 在Activity的ondestroy方法中，通过MvNativeHandler的release()方法释放MvNativeHandler
-
+    
 Sample：
-
+```java
  //STEP1: Initialization the SDK
   MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
   Map<String,String> map = sdk.getMVConfigurationMap("19343", "7c22942b749fe6a6e361b675e96b3ee9");
@@ -83,79 +95,83 @@ Sample：
   properties.put(MobVistaConstans.ID_FACE_BOOK_PLACEMENT, "1611993839047594_1614040148842963");
   nativeHandle = new MvNativeHandler(properties, this);
   nativeHandle.setAdListener(new NativeAdListener() {
-
-            @Override
-            public void onAdLoaded(List<Campaign> campaigns) {
-                Log.e("", "onAdLoaded");
-            }
-
-            @Override
-            public void onAdLoadError(String message) {
-                Log.e("", "onAdLoadError");
-            }
-
-            @Override
-            public void onAdClick(Campaign campaign) {
-                Log.e("", "onAdClick");
-            }
-        });
+			
+			@Override
+			public void onAdLoaded(List<Campaign> campaigns) {
+				Log.e("", "onAdLoaded");
+			}
+			
+			@Override
+			public void onAdLoadError(String message) {
+				Log.e("", "onAdLoadError");
+			}
+			
+			@Override
+			public void onAdClick(Campaign campaign) {
+				Log.e("", "onAdClick");
+			}
+		});
   nativeHandle.setTrackingListener(new NativeTrackingListener() {
-
-            @Override
-            public void onStartRedirection(Campaign campaign, String url) {
-                // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void onRedirectionFailed(Campaign campaign, String url) {
-                // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void onFinishRedirection(Campaign campaign, String url) {
-                // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void onDownloadStart(Campaign campaign) {
-                // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void onDownloadFinish(Campaign campaign) {
-                // TODO Auto-generated method stub
-
-            }
-        });
+			
+			@Override
+			public void onStartRedirection(Campaign campaign, String url) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+			@Override
+			public void onRedirectionFailed(Campaign campaign, String url) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+			@Override
+			public void onFinishRedirection(Campaign campaign, String url) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+			@Override
+			public void onDownloadStart(Campaign campaign) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+			@Override
+			public void onDownloadFinish(Campaign campaign) {
+				// TODO Auto-generated method stub
+				
+			}
+		});
  //STEP3: Load native ad
  nativeHandle.load();
  //STEP4: when UI is ready, register your view to SDK and Let SDK to handle the tracking.
 nativeHandle.registerView(btn2click,campaign);
  //STEP5: release the nativeController
  nativeAd.release();
-Appwall墙接入方法
+```
 
-预加载,开发者可以在前一个页面调用预加载，这样在需要用广告的页面可以快速获取广告
-
+## Appwall墙接入方法
+### 预加载,开发者可以在前一个页面调用预加载，这样在需要用广告的页面可以快速获取广告
+```java
     MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
     Map<String,Object> preloadMap = new HashMap<String,Object>();
     preloadMap.put(MobVistaConstans.PROPERTIES_LAYOUT_TYPE, MobVistaConstans.LAYOUT_APPWALL);
     preloadMap.put(MobVistaConstans.PROPERTIES_UNIT_ID, "24");
     sdk.preload(preloadMap);
-加载
-
-1.确保sdk已经初始化
-2.初始化入口图片 2.1完全通过线上下载入口图片方式，开发者需要传入一个viewGroup用来显示入口
-
+```
+###加载
+1.确保sdk已经初始化   
+2.初始化入口图片
+2.1完全通过线上下载入口图片方式，开发者需要传入一个viewGroup用来显示入口
+```java
        Map<String,Object> properties = MvWallHandler.getWallProperties("24");
        mvHandler = new MvWallHandler(properties, this, viewGroup);
        mvHandler.load();
-2.2开发者自己传入入口图片，此方式需要开发者自己传入一个入口的布局，如下: 布局xml
-
+```
+2.2开发者自己传入入口图片，此方式需要开发者自己传入一个入口的布局，如下:
+布局xml
+```xml
 <RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rlayout"
@@ -194,19 +210,21 @@ Appwall墙接入方法
     </RelativeLayout>
 
 </RelativeLayout>
+```
 集成代码
-
+```java
        Map<String,Object> properties = MvWallHandler.getWallProperties("24");
        mvHandler = new MvWallHandler(properties, this, viewGroup);
        //customer entry layout begin
-    View view = getLayoutInflater().inflate(R.layout.customer_entry, null);
-    view.findViewById(R.id.imageview).setTag(MobVistaConstans.WALL_ENTRY_ID_IMAGEVIEW_IMAGE);
+	View view = getLayoutInflater().inflate(R.layout.customer_entry, null);
+	view.findViewById(R.id.imageview).setTag(MobVistaConstans.WALL_ENTRY_ID_IMAGEVIEW_IMAGE);
         view.findViewById(R.id.newtip_area).setTag(MobVistaConstans.WALL_ENTRY_ID_VIEWGROUP_NEWTIP);
-    mvHandler.setHandlerCustomerLayout(view);
+	mvHandler.setHandlerCustomerLayout(view);
        //customer entry layout end
        mvHandler.load();
-自定义墙内logo和title背景，开发者可传入bitmap来自定义墙内标题logo和背景
-
+```
+###自定义墙内logo和title背景，开发者可传入bitmap来自定义墙内标题logo和背景
+```java
        Map<String,Object> properties = MvWallHandler.getWallProperties("24");
        //customer title and logo
        Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.ic_launcher);
@@ -215,7 +233,9 @@ Appwall墙接入方法
        properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_BACKGROUND, titleBitmap);
        mvHandler = new MvWallHandler(properties, this, nat);
        mvHandler.load();
-Entity Detail: Campaign
+```
+**Entity Detail: Campaign**
+```java
 
     private String id;
 
@@ -226,13 +246,16 @@ Entity Detail: Campaign
     private String iconUrl;       //icon url
 
     private String imageUrl;      //image url
-
+	
     public String adCall;        //the string to show in the clickbutton
 
-混淆sdk
 
-建议开发者在混淆代码的时候添加如下代码到混淆规则中：
+```
 
+## 混淆sdk
+建议开发者在混淆代码的时候添加如下代码到混淆规则中： 
+
+```
 -keepattributes Signature 
 -keepattributes *Annotation*
 -keep class com.mobvista.** {*; } 
@@ -240,14 +263,4 @@ Entity Detail: Campaign
 -keep class android.support.v4.** { *; }
 -keep class android.app.**{*;}
 -dontwarn android.app.**
-***
-
-***
-
-***
-
-***
-
-***
-
-***
+```
