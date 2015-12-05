@@ -9,14 +9,17 @@ The "M" version of MobvistaSDK.
 * 1.native接入形式，即通过sdk的接口获取数据并且由开发者自行选择如何显示广告
 * 2.聚合FaceBook广告功能,Google广告
 * 3.取消动态加载,适配低端机,超快的加载速度
+
 ##接入前的准备
 
 * 1.导入以下几个jar到项目libs中
-   *google-play-services-1.0.1.jar
-   *mobvista_appwall.jar
-   *mobvista_common.jar
-   *mobvista_native.jar
 
+```
+   google-play-services-1.0.1.jar`
+   mobvista_appwall.jar `
+   mobvista_common.jar`
+   mobvista_native.jar`
+```
 
 * 2.配置sdk所需相关权限，如下： Under the main manifest tag, add the following permissions:
 ```xml
