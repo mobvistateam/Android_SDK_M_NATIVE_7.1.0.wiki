@@ -1,10 +1,10 @@
 
-Mobvista SDk M
-V7.2.3
+# Mobvista SDk M
+# V7.2.3
 
 The "M" version of MobvistaSDK.
 
-SDK功能简介
+> SDK功能简介
 
 1.native接入形式，即通过sdk的接口获取数据并且由开发者自行选择如何显示广告
 2.聚合FaceBook广告功能
@@ -18,10 +18,10 @@ SDK功能简介
 
 
 2.配置sdk所需相关权限，如下： Under the main manifest tag, add the following permissions:
-    `<uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />`
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 3.配置sdk服务service，如下： And in application tag, add the following service:'
     <!-- MobvistaSDK *begin* -->
     <service android:name="com.mobvista.msdk.shell.MVService" >
@@ -44,8 +44,7 @@ SDK功能简介
     sdk.init(map, Application application);
 
 
-2.请提前注册appwall入口的activity，保证在HandlerActivity打开之前被注册 MobVistaSDKFactory.registerAcvitity(HandlerActivity.class);
-3.建议开发者在app需要完全退出的时候销毁sdk,MobvistaAd.release()；
+
 Native数据接口接入方法
 
 预加载，开发者可以在前一个页面调用预加载，这样在需要用广告的页面可以快速获取广告
@@ -68,7 +67,8 @@ Native数据接口接入方法
      properties.put(MobVistaConstans.ID_FACE_BOOK_PLACEMENT, "1611993839047594_1614040148842963");
      properties.put(MobVistaConstans.PROPERTIES_AD_NUM, 1);//请求广告条数，不设默认为1
      nativeHandle = new MvNativeHandler(properties, this);
-3.添加回调，通过MvNativeHandler.setAdListener(NativeAdListener)和MvNativeHandler.setTrackingListener(NativeTrackingListener)设置请求回调 4.通过MvNativeHandler的load方法加载数据
+3.添加回调，通过MvNativeHandler.setAdListener(NativeAdListener)和MvNativeHandler.setTrackingListener(NativeTrackingListener)设置请求回调 
+4. 通过MvNativeHandler的load方法加载数据
 5. 通过registerView(View view)注册广告显示的view到sdk，后续会在这个view点击的时候直接跳转广告展示
 6. 在Activity的ondestroy方法中，通过MvNativeHandler的release()方法释放MvNativeHandler
 
