@@ -1,6 +1,6 @@
 
-
-V7.1.1
+Mobvista SDk M
+V7.2.3
 
 The "M" version of MobvistaSDK.
 
@@ -10,12 +10,18 @@ SDK功能简介
 2.聚合FaceBook广告功能
 接入前的准备
 
-1.导入MVSDK.jar到项目libs中
+1.导入以下几个jar到项目libs中
+   ****google-play-services-1.0.1.jar
+   ****mobvista_appwall.jar
+   ****mobvista_common.jar
+   ****mobvista_native.jar
+
+
 2.配置sdk所需相关权限，如下： Under the main manifest tag, add the following permissions:
-    <uses-permission android:name="android.permission.INTERNET" />
+    `<uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />`
 3.配置sdk服务service，如下： And in application tag, add the following service:'
     <!-- MobvistaSDK *begin* -->
     <service android:name="com.mobvista.msdk.shell.MVService" >
@@ -30,14 +36,13 @@ SDK功能简介
           android:configChanges="keyboard|orientation"
           android:screenOrientation="portrait" >
    </activity>
-5.请在assets下建立目录mv,把需要的插件放入assets/mv下，开发者可以只放MVFrameworkPlugin这个插件，其他插件均可以动态下发；如果为了应用程序第一次启动的时候更快的获取广告，则需要放入必要插件必要的为MVFrameworkPlugin,MVCommonPlugin,其他样式插件根据开发者集成的样式选择性放入如MVNativePlugin,MVWallPlugin等 ## FaceBook聚合功能特殊说明 FaceBook 需要 安卓API版本在 9 或者 9以上
-SDK的初始化和销毁
+5.请把Mobvista的res文件拷贝到项目中(很重要)
 
 1.建议开发者在Application中初始化sdk，即调用
     MobVistaSDK sdk = MobVistaSDKFactory.getMobVistaSDK();
     Map<String,String> map = sdk.getMVConfigurationMap(String appId,String appKey)
     sdk.init(map, Application application);
-初始化中没有任何网络等操作在后台执行，只是需要初始化sdk必要类
+
 
 2.请提前注册appwall入口的activity，保证在HandlerActivity打开之前被注册 MobVistaSDKFactory.registerAcvitity(HandlerActivity.class);
 3.建议开发者在app需要完全退出的时候销毁sdk,MobvistaAd.release()；
@@ -235,3 +240,14 @@ Entity Detail: Campaign
 -keep class android.support.v4.** { *; }
 -keep class android.app.**{*;}
 -dontwarn android.app.**
+***
+
+***
+
+***
+
+***
+
+***
+
+***
