@@ -264,6 +264,5 @@ nativeHandle.registerView(btn2click,campaign);
 -keep class com.mobvista.** {*; } 
 -keep interface com.mobvista.** {*; } 
 -keep class android.support.v4.** { *; }
--keep class android.app.**{*;}
 -dontwarn com.mobvista.**
 ```
