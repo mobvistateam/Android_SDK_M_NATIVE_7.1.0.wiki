@@ -85,8 +85,9 @@ And in application tag, add the following service:'
 3.使用多模板（可选）  
 nativeHandle.addTemplate(new Template(MobVistaConstans.TEMPLATE_BIG_IMG, 1));
 nativeHandle.addTemplate(new Template(MobVistaConstans.TEMPLATE_MULTIPLE_IMG, 1));
-MobVistaConstans.TEMPLATE_BIG_IMG表示大图模板，MobVistaConstans.TEMPLATE_MULTIPLE_IMG表示多图模板； 该参数表示该广告位支持的类型，一个广告位可以同时支持两种模板，如果广告位支持以上两种的话，可以在NativeAdListener的onAdLoaded(List<Campaign> campaigns, int template)中的temlate参数来确定模板类型
-1是ad_num，
+MobVistaConstans.TEMPLATE_BIG_IMG表示大图模板，MobVistaConstans.TEMPLATE_MULTIPLE_IMG表示多图模板；   
+该参数表示该广告位支持的类型，一个广告位可以同时支持两种模板，如果广告位支持以上两种的话，可以在NativeAdListener的onAdLoaded(List<Campaign> campaigns, int template)中的temlate参数来确定模板类型  
+1是ad_num。  
 3.添加回调，通过MvNativeHandler.setAdListener(NativeAdListener)和MvNativeHandler.setTrackingListener(NativeTrackingListener)设置请求回调
 4.通过MvNativeHandler的load方法加载数据   
 5. 通过registerView(View view)注册广告显示的view到sdk，后续会在这个view点击的时候直接跳转广告展示  
