@@ -49,7 +49,7 @@ And in application tag, add the following service:'
             android:screenOrientation="portrait" >
    </activity>
 ```
-    并且在res-创建一个values-v19文件夹,创建styles.xml,内容如下
+   * 并且在res-创建一个values-v19文件夹,创建styles.xml,内容如下
       ` <style name="AppTheme2" parent="AppBaseTheme">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowTranslucentStatus">true</item>
