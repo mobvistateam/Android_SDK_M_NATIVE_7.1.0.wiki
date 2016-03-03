@@ -41,12 +41,21 @@ And in application tag, add the following service:'
 ```
 * 4.配置sdk activity，如下：
 ```xml
-   <activity
-          android:name="com.mobvista.msdk.shell.MVActivity"
-          android:configChanges="keyboard|orientation"
-          android:screenOrientation="portrait" >
+  <!-- 如果墙需要集成沉浸式 请加一个theme-->
+        <activity
+            android:name="com.mobvista.msdk.shell.MVActivity"
+            android:theme="@style/AppTheme2"
+            android:configChanges="keyboard|orientation"
+            android:screenOrientation="portrait" >
    </activity>
 ```
+    并且在res-创建一个values-v19文件夹,创建styles.xml,内容如下
+      ` <style name="AppTheme2" parent="AppBaseTheme">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+         </style>`
+
 * 5.请把mobvista的res文件拷贝到自己的项目中
 ## FaceBook聚合功能特殊说明
 **FaceBook 需要 安卓API版本在 9 或者 9以上**
@@ -235,6 +244,10 @@ nativeHandle.registerView(btn2click,campaign);
        properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_LOGO, bitmap);
        Bitmap titleBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.customer_bg);
        properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_BACKGROUND, titleBitmap);
+       //沉浸式集成方式,传入3个颜色
+	properties.put(MobVistaConstans.PROPERTIES_WALL_STATUS_COLOR, R.color.mobvista_green);
+	properties.put(MobVistaConstans.PROPERTIES_WALL_NAVIGATION_COLOR,  R.color.mobvista_green); 
+	properties.put(MobVistaConstans.PROPERTIES_WALL_TITLE_BACKGROUND_COLOR, R.color.mobvista_green);
        mvHandler = new MvWallHandler(properties, this, nat);
        mvHandler.load();
 ```
